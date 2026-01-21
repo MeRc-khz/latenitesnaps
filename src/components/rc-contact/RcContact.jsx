@@ -1,59 +1,37 @@
 import './RcContact.scss';
-import React, {Component} from 'react';
+import React, { useState } from 'react';
 import RcProfile from '../rc-profile/RcProfile.jsx';
 import RcRecentContacts from '../rc-recent-contacts/RcRecentContacts.jsx';
-import {inject, observer} from 'mobx-react';
+import Paper from '@mui/material/Paper';
+import BottomNavigation from '@mui/material/BottomNavigation';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+import RestoreIcon from '@mui/icons-material/Restore';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import { useUi } from '../../context/UiContext';
 
-import FontIcon from 'material-ui/FontIcon';
-import {BottomNavigation, BottomNavigationItem} from 'material-ui/BottomNavigation';
-import Paper from 'material-ui/Paper';
-import IconLocationOn from 'material-ui/svg-icons/communication/location-on';
+export default function RcContact() {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const { sideDrawerElRef } = useUi();
 
-
-
-@inject('stores') @observer
-export default class RcContact extends Component {
-  recentsIcon = <FontIcon className="material-icons">restore</FontIcon>;
-  favoritesIcon = <FontIcon className="material-icons">favorite</FontIcon>;
-  nearbyIcon = <IconLocationOn />;
-  constructor(props) {
-    super(props);
-    this.clickHandler = this.clickHandler.bind(this);
-    this.state = {
-      selectedIndex: 0,
-    };
-  
-    this.select = (index) => this.setState({selectedIndex: index});
-  }
-  clickHandler(evt) {
-    this.props.stores.uiStore.toggleSideContainer();
-  }
-  render() {
-    return (
-      <div ref={(div)=>{this.props.stores.uiStore.sideDrawerElRef = div}} className="rc-contact-container">
-        <RcProfile />
-        <RcRecentContacts />
-        <div className="flex-spacer"></div>
-        <Paper zDepth={1}>
-        <BottomNavigation selectedIndex={this.state.selectedIndex}>
-          <BottomNavigationItem
-            label="Recents"
-            icon={this.recentsIcon}
-            onClick={() => this.select(0)}
-          />
-          <BottomNavigationItem
-            label="Favorites"
-            icon={this.favoritesIcon}
-            onClick={() => this.select(1)}
-          />
-          <BottomNavigationItem
-            label="Nearby"
-            icon={this.nearbyIcon}
-            onClick={() => this.select(2)}
-          />
+  return (
+    <div ref={sideDrawerElRef} className="rc-contact-container">
+      <RcProfile />
+      <RcRecentContacts />
+      <div className="flex-spacer"></div>
+      <Paper elevation={3}>
+        <BottomNavigation
+          showLabels
+          value={selectedIndex}
+          onChange={(event, newValue) => {
+            setSelectedIndex(newValue);
+          }}
+        >
+          <BottomNavigationAction label="Recents" icon={<RestoreIcon />} />
+          <BottomNavigationAction label="Favorites" icon={<FavoriteIcon />} />
+          <BottomNavigationAction label="Nearby" icon={<LocationOnIcon />} />
         </BottomNavigation>
       </Paper>
-      </div>
-    )
-  }
+    </div>
+  );
 }

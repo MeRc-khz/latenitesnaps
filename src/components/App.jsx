@@ -1,29 +1,32 @@
 import './App.scss';
-import "babel-polyfill";
 import React from 'react';
-import MuiThemeProvider from 'material-ui/styles/MuiThemeProvider';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
 import RcAuth from '../components/rc-auth/RcAuth.jsx';
 import RcMain from '../routes/rc-main/RcMain.jsx';
 import AuthCheck from '../hoc/AuthCheck.jsx';
-import { Switch, Route, Link } from 'react-router-dom';
-import RcVideo from '../components/rc-video/RcVideo.jsx';
+import { Routes, Route } from 'react-router-dom';
 
-export default class App extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {isVideoConf:true};
-  }
-  previousLocation = this.props.location;
-  render() {
+const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+  },
+});
+
+export default function App() {
     return (
-      <MuiThemeProvider>
+      <ThemeProvider theme={darkTheme}>
+        <CssBaseline />
         <div className="app">
-            <Switch>
-              <AuthCheck exact path='/' component={RcMain} /> 
-              <Route path="/auth" component={RcAuth} />
-            </Switch>
+            <Routes>
+              <Route path="/" element={
+                  <AuthCheck>
+                      <RcMain />
+                  </AuthCheck>
+              } />
+              <Route path="/auth" element={<RcAuth />} />
+            </Routes>
         </div>
-      </MuiThemeProvider>
-    )
-  }
+      </ThemeProvider>
+    );
 }

@@ -1,42 +1,51 @@
-import React, { Component } from 'react';
-import IconMenu from 'material-ui/IconMenu';
-import MenuItem from 'material-ui/MenuItem';
-import IconButton from 'material-ui/IconButton';
-import MoreVertIcon from 'material-ui/svg-icons/navigation/more-vert';
-import { grey400, darkBlack, lightBlack } from 'material-ui/styles/colors';
-import { inject, Provider, observer } from 'mobx-react';
+import React, { useState } from 'react';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import IconButton from '@mui/material/IconButton';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { usePeer } from '../../../context/PeerContext';
 
-@inject('stores') @observer
-export default class RightIconMenu extends Component {
-  constructor(props) {
-    super(props);
-    this.cEventHandler = this.cEventHandler.bind(this);
-  }
+export default function RightIconMenu({ chat }) {
+  const { makePeerConnection } = usePeer();
+  const [anchorEl, setAnchorEl] = useState(null);
 
-  cEventHandler(event) {
-    event.preventDefault();
-    this.props.stores.peerStore.makePeerConnection(this.props.chat.user)
-  }
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
 
-  render() {
-    //Or Add chat bubble user as contact send req
-    return (
-      <IconMenu iconButtonElement={iconButtonElement}>
-        <MenuItem onClick={this.cEventHandler}>Voice Call</MenuItem>
-        <MenuItem onClick={this.cEventHandler}>Video Call</MenuItem>
-        <MenuItem onClick={this.cEventHandler}>Voice Mail</MenuItem>
-        <MenuItem onClick={this.cEventHandler}>Video Mail</MenuItem>
-      </IconMenu>
-    )
-  }
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleCall = () => {
+    handleClose();
+    if (chat && chat.user) {
+        makePeerConnection(chat.user);
+    }
+  };
+
+  return (
+    <div>
+      <IconButton
+        aria-label="more"
+        aria-controls="long-menu"
+        aria-haspopup="true"
+        onClick={handleClick}
+      >
+        <MoreVertIcon />
+      </IconButton>
+      <Menu
+        id="long-menu"
+        anchorEl={anchorEl}
+        keepMounted
+        open={Boolean(anchorEl)}
+        onClose={handleClose}
+      >
+        <MenuItem onClick={handleCall}>Voice Call</MenuItem>
+        <MenuItem onClick={handleCall}>Video Call</MenuItem>
+        <MenuItem onClick={handleClose}>Voice Mail</MenuItem>
+        <MenuItem onClick={handleClose}>Video Mail</MenuItem>
+      </Menu>
+    </div>
+  );
 }
-
-const iconButtonElement = (
-  <IconButton
-    touch={true}
-    >
-    <MoreVertIcon color={grey400} />
-  </IconButton>
-);
-/* tooltip="more"
-    tooltipPosition="bottom-left" */

@@ -1,20 +1,13 @@
 import './RcChatBubble.scss';
-import React, {Component} from 'react';
-import Avatar from 'material-ui/Avatar';
+import React from 'react';
+import Avatar from '@mui/material/Avatar';
 
 
-export default class RcChatBubble extends Component {
-   constructor(props) {
-     super(props);
-     this.style = {
-
-     }
-   }
-  render() {
-    return (
+export default function RcChatBubble() {
+  return (
       <li className="rc-chat-bubble-container">
         <div className="chat-bubble-avatar">
-          <Avatar size={30} src="https://placeimg.com/640/480/nature" />
+          <Avatar sx={{ width: 30, height: 30 }} src="https://placeimg.com/640/480/nature" />
         </div>
         <div className="chat-bubble-text">
           <header>from some user</header>
@@ -22,6 +15,5 @@ export default class RcChatBubble extends Component {
           <footer> and we out</footer>
         </div>
       </li>
-    )
-  }
+  );
 }

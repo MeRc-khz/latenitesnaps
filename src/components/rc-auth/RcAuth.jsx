@@ -1,83 +1,90 @@
 import './RcAuth.scss';
-import React from 'react';
-import fb from '../../service/firebase';
-import { withRouter } from 'react-router-dom';
-import { Card, CardActions, CardHeader, CardMedia, CardTitle, CardText } from 'material-ui/Card';
-import TextField from 'material-ui/TextField';
-import FlatButton from 'material-ui/FlatButton';
-import { inject, Provider, observer } from 'mobx-react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import { useAuth } from '../../context/AuthContext';
 
-@inject('stores') @observer
-export default class RcAuth extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { email: 'kris.winbush@gmail.com', password: 'password' };
-    this.changeHandler = this.changeHandler.bind(this);
-    this.submitHandler = this.submitHandler.bind(this);
-  }
-  changeHandler(e) {
-    const target = e.target;
-    const value = target.type === 'checkbox' ? target.checked : target.value;
-    const name = target.id;
-    this.setState({ [name]: value })
-  }
-  submitHandler(event) {
-    event.preventDefault();
-    switch(event.target.id) {
-      case 'login':
-        this.props.stores.authStore.loginUser(this.state.email, this.state.password)
-          .then(() => this.props.stores.routing.push("/"));
-      break;
-      case 'signup':
-        this.props.stores.authStore.createUser(this.state.email, this.state.password)
-      break;
-      case 'anon':
-      break;
-      case 'logout':
-        this.props.stores.authStore.signOut()
-      break;
+export default function RcAuth() {
+  const [email, setEmail] = useState('kris.winbush@gmail.com');
+  const [password, setPassword] = useState('password');
+  const { loginUser, createUser, signOut, errorMessage } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+        await loginUser(email, password);
+        navigate('/');
+    } catch (err) {
+        // Error handled in context/toast
     }
-  }
+  };
 
-  render() {
-    return (
-      <div className="rc-auth-container">
-        <div className="rc-form-container">
-          <Card>
-            <CardMedia
-              overlay={<CardTitle title="Sign in" subtitle="Login to your account or Sign up with email and password" />}
-            >
-              {/* <img src="https://placeimg.com/213/190/any" alt="" /> */}
-            </CardMedia>
-            <CardText>{this.props.stores.authStore.errorMessage}</CardText>
-            <CardActions>
-              <TextField
+  const handleSignup = async (e) => {
+    e.preventDefault();
+    try {
+        await createUser(email, password);
+        navigate('/');
+    } catch (err) {
+    }
+  };
+
+  const handleLogout = () => {
+    signOut();
+  };
+
+  return (
+    <div className="rc-auth-container">
+      <div className="rc-form-container">
+        <Card sx={{ maxWidth: 345 }}>
+          <CardMedia
+            sx={{ height: 140 }}
+            image="https://placeimg.com/213/190/any" // Placeholder, might need update
+            title="Sign in"
+          />
+          <CardContent>
+            <Typography gutterBottom variant="h5" component="div">
+              Sign in
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Login to your account or Sign up with email and password
+            </Typography>
+            <Typography variant="body2" color="error">
+                {errorMessage}
+            </Typography>
+            <TextField
                 id="email"
-                hintText="Email"
-                floatingLabelText="Enter your email"
-                fullWidth={true}
-                value={this.state.email}
-                onChange={this.changeHandler}
-                type="text"
-              />
-              <TextField
+                label="Email"
+                variant="standard"
+                fullWidth
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                margin="normal"
+            />
+            <TextField
                 id="password"
-                hintText="Password"
-                floatingLabelText="Enter your password"
-                fullWidth={true}
-                value={this.state.password}
-                onChange={this.changeHandler}
-              />
-            </CardActions>
-            <CardActions>
-              <button id="login" onClick={this.submitHandler}>Sign In</button>
-              <button id="signup" onClick={this.submitHandler}>Sign Up</button>
-              <button id="anon" onClick={this.submitHandler}>Anonymous</button>
-              <button id="logout" onClick={this.submitHandler}>log Out</button>
-            </CardActions>
-          </Card>
-        </div>
-      </div> 
-    )
-  }
+                label="Password"
+                type="password"
+                variant="standard"
+                fullWidth
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                margin="normal"
+            />
+          </CardContent>
+          <CardActions>
+            <Button size="small" onClick={handleLogin}>Sign In</Button>
+            <Button size="small" onClick={handleSignup}>Sign Up</Button>
+            <Button size="small" onClick={handleLogout}>Log Out</Button>
+          </CardActions>
+        </Card>
+      </div>
+    </div> 
+  );
 }

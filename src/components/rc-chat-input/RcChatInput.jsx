@@ -1,64 +1,40 @@
 import './RcChatInput.scss';
-import React, { Component } from 'react';
-import { inject, Provider, observer } from 'mobx-react';
-import RaisedButton from 'material-ui/RaisedButton';
-import TextField from 'material-ui/TextField';
-import FlatButton from 'material-ui/FlatButton';
+import React, { useState } from 'react';
+import { useChat } from '../../context/ChatContext';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
 
-@inject('chats') @observer
-export default class RcChatInput extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      msg: ''
-    }
-    this.submitHandler = this.submitHandler.bind(this)
-    this.changeHandler = this.changeHandler.bind(this)
-  }
-  changeHandler(event) {
-    const target = event.target;
-    const value = target.type === 'checkbox' ? target.checked : target.value;
-    const name = target.id;
+export default function RcChatInput() {
+  const [msg, setMsg] = useState('');
+  const { addChatMsg } = useChat();
 
-    switch (name) {
-      case 'msg':
-        this.setState({ msg: event.target.value })
-        break;
-      case 'filter':
-        this.props.chats.filter = target.value;
-        break;
-    }
-  }
-  submitHandler(event) {
-    event.preventDefault()
-    const { addChatMsg } = this.props.chats
-    addChatMsg({ msg: this.state.msg });
-    this.setState({msg:''});
-  }
-  render() {
-    const { filter, addChatMsg } = this.props.chats
-    return (
-      <div>
-        <div className='rc-chat-input-container'>
-          <form onSubmit={this.submitHandler}>
-            <div className="chat-input">
-              <div>
-                <fieldset>
-                  <legend>Message</legend>
-                  <TextField
-                    id="msg"
-                    hintText="Send Message"
-                    fullWidth={true}
-                    value={this.state.msg}
-                    onChange={this.changeHandler}
-                  />
-                  <RaisedButton type="submit" label="Send" primary={true} fullWidth={true} />
-                </fieldset>
-              </div>
-            </div>
-          </form>
+  const submitHandler = (event) => {
+    event.preventDefault();
+    if (!msg.trim()) return;
+    addChatMsg(msg);
+    setMsg('');
+  };
+
+  return (
+    <div className='rc-chat-input-container'>
+      <form onSubmit={submitHandler}>
+        <div className="chat-input">
+           <Box sx={{ display: 'flex', gap: 1, p: 2 }}>
+              <TextField
+                fullWidth
+                variant="outlined"
+                placeholder="Send Message"
+                value={msg}
+                onChange={(e) => setMsg(e.target.value)}
+                size="small"
+              />
+              <Button type="submit" variant="contained" color="primary">
+                Send
+              </Button>
+           </Box>
         </div>
-      </div>
-    )
-  }
+      </form>
+    </div>
+  );
 }

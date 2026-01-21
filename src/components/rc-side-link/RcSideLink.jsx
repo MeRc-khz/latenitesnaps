@@ -1,89 +1,69 @@
 import './RcSideLink.scss';
-import React, {Component} from 'react';
-import IconButton from 'material-ui/IconButton';
-import { inject, Provider, observer } from 'mobx-react';
+import React from 'react';
+import IconButton from '@mui/material/IconButton';
+import Icon from '@mui/material/Icon';
+import { useAuth } from '../../context/AuthContext';
+import { useUi } from '../../context/UiContext';
+import { useNavigate } from 'react-router-dom';
 
-@inject('stores') @observer
-export default class RcSideLink extends Component {
-  constructor(props) {
-    super(props);
-    this.clickHandler = this.clickHandler.bind(this);
-    this.homeHandler = this.homeHandler.bind(this);
-    this.menuHandler = this.menuHandler.bind(this);
-  }
+export default function RcSideLink() {
+  const { signOut } = useAuth();
+  const { toggleSideContainer } = useUi();
+  const navigate = useNavigate();
 
-  homeHandler() {
-    this.props.stores.routing.push('/auth')
-  }
+  const handleHome = () => {
+    navigate('/');
+  };
 
-  clickHandler(){
-    this.props.stores.authStore.signOut();
-  }
+  const handleSignOut = () => {
+    signOut();
+  };
 
-  menuHandler() {
-    this.props.stores.uiStore.toggleSideContainer();
-  }
+  const handleMenu = () => {
+    toggleSideContainer();
+  };
 
-  render() {
-    return (
-      <div className="rc-side-link-container">
-        <ul>
-          <li id='menu'>
-            <IconButton
-              iconStyle={{color:'green'}}
-              iconClassName="material-icons"
-              tooltip="Contact Menu"
-              onClick={this.menuHandler}
-              name='Contacts'
-            >menu</IconButton>
-          </li>
-          <li></li>
-          <li id='home' name='video' onClick={this.clickHandler}>
-            <IconButton
-              iconStyle={{color:'white'}}
-              iconClassName="material-icons"
-              tooltip="home"
-            >home</IconButton>
-          </li>
-          <li id='private' name='private'>
-            <IconButton
-              iconStyle={{color:'white'}}
-              iconClassName="material-icons"
-              tooltip="Private Chat"
-            >chat</IconButton>
-          </li>
-          <li id='screen' name='screen'>
-            <IconButton
-              iconStyle={{color:'white'}}
-              iconClassName="material-icons"
-              tooltip="Screen Share"
-            >screen_share</IconButton>
-          </li>
-          <li id='voice' name='voice'>
-            <IconButton
-              iconStyle={{color:'white'}}
-              iconClassName="material-icons"
-              tooltip="Call"
-            >call</IconButton>
-          </li>
-          <li id='settings' name='settings'>
-            <IconButton
-              iconStyle={{color:'white'}}
-              iconClassName="material-icons"
-              tooltip="Settings"
-            >settings</IconButton>
-          </li>
-          <li></li>
-          <li id='signout' name='signout' onClick={this.clickHandler}>
-            <IconButton
-              iconStyle={{color:'red'}}
-              iconClassName="material-icons"
-              tooltip="Sign Out"
-            >power_settings_new</IconButton>
-          </li>
-        </ul>
-      </div>
-    )
-  }
-
+  return (
+    <div className="rc-side-link-container">
+      <ul>
+        <li id='menu'>
+          <IconButton onClick={handleMenu} size="large">
+             <Icon style={{color:'green'}}>menu</Icon>
+          </IconButton>
+        </li>
+        <li></li>
+        <li id='home' onClick={handleHome}>
+          <IconButton size="large">
+             <Icon style={{color:'white'}}>home</Icon>
+          </IconButton>
+        </li>
+        <li id='private'>
+          <IconButton size="large">
+             <Icon style={{color:'white'}}>chat</Icon>
+          </IconButton>
+        </li>
+        <li id='screen'>
+          <IconButton size="large">
+             <Icon style={{color:'white'}}>screen_share</Icon>
+          </IconButton>
+        </li>
+        <li id='voice'>
+          <IconButton size="large">
+             <Icon style={{color:'white'}}>call</Icon>
+          </IconButton>
+        </li>
+        <li id='settings'>
+          <IconButton size="large">
+             <Icon style={{color:'white'}}>settings</Icon>
+          </IconButton>
+        </li>
+        <li></li>
+        <li id='signout' onClick={handleSignOut}>
+          <IconButton size="large">
+             <Icon style={{color:'red'}}>power_settings_new</Icon>
+          </IconButton>
+        </li>
+      </ul>
+    </div>
+  );
 }

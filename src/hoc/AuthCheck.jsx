@@ -1,36 +1,20 @@
-import React, {Component} from 'react';
-import { Route, Link, Redirect, withRouter } from 'react-router-dom';
-import fb from '../service/firebase';
-import stores from '../stores';
-const AuthCheck = function({ component: Component, ...rest}) { 
-  return (
-    <Route {...rest}  render={ props =>{  
-      props =  {...props, ...rest, ...stores}
-      var authedUser = false;
-      return (
-        props.userStore.currentUser != null ? (
-          <Component {...props}/>
-        ):(
-          <Redirect to={{
-            pathname: '/auth',
-            state: { from: props.location }
-          }}/>
-        )
-      )
-    }}/>
-  ) 
-}
-export default AuthCheck;
+import React from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
-const NotherTag = ({component:Component, ...rest}) => {
-  return class NT extends Component {
-    constructor(props){
-      super(props);
+const AuthCheck = ({ children }) => {
+  const { currentUser, loading } = useAuth();
+  const location = useLocation();
 
-    }
-    render() {
-      let content = <div>yeah</div>
-      return (content)
-    }
+  if (loading) {
+      return <div>Loading...</div>;
   }
-}
+
+  if (!currentUser) {
+    return <Navigate to="/auth" state={{ from: location }} replace />;
+  }
+
+  return children;
+};
+
+export default AuthCheck;

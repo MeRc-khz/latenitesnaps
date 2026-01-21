@@ -1,35 +1,23 @@
 import './RcCallGroup.scss';
-import React, {Component} from 'react';
-import RaisedButton from 'material-ui/RaisedButton';
-import ActionAndroid from 'material-ui/svg-icons/action/android';
-import AvVideoCall from 'material-ui/svg-icons/av/video-call';
-import IconButton from 'material-ui/IconButton';
-import Avatar from 'material-ui/Avatar';
-import FloatingActionButton from 'material-ui/FloatingActionButton';
-import ContentAdd from 'material-ui/svg-icons/content/add';
+import React from 'react';
+import Avatar from '@mui/material/Avatar';
+import Fab from '@mui/material/Fab';
+import AddIcon from '@mui/icons-material/Add';
+import Stack from '@mui/material/Stack';
 
-export default class RcCallGroup extends Component {
-  constructor(props) {
-    super(props);
-    this.style = {
-      margin: '10px',
-      large: {
-        color: '#26333b'
-      },
-    }
-  }
-  render() {
-    return (
-      <div className="rc-call-group-container">
-        <div className="flex-spacer"></div>
-        <Avatar src="https://placeimg.com/640/480/any" style={this.style} />
-        <Avatar src="https://placeimg.com/640/480/animals" style={this.style} />
-        <Avatar src="https://placeimg.com/640/480/architecture" style={this.style} />
-        <Avatar src="https://placeimg.com/640/480/people" style={this.style} />
-        <FloatingActionButton mini={true} secondary={true} style={this.style}>
-          <ContentAdd />
-        </FloatingActionButton>
-      </div>
-    )
-  }
+export default function RcCallGroup() {
+  return (
+    <div className="rc-call-group-container">
+      <div className="flex-spacer"></div>
+      <Stack direction="row" spacing={1} alignItems="center">
+          <Avatar src="https://placeimg.com/640/480/any" />
+          <Avatar src="https://placeimg.com/640/480/animals" />
+          <Avatar src="https://placeimg.com/640/480/architecture" />
+          <Avatar src="https://placeimg.com/640/480/people" />
+          <Fab size="small" color="secondary" aria-label="add">
+            <AddIcon />
+          </Fab>
+      </Stack>
+    </div>
+  );
 }

@@ -1,51 +1,34 @@
 import './RcProfile.scss';
-import React, {Component} from 'react';
-import Avatar from 'material-ui/Avatar';
-import IconButton from 'material-ui/IconButton';
-import {Card, CardActions, CardHeader, CardMedia, CardTitle, CardText} from 'material-ui/Card';
-import {inject, observer} from 'mobx-react';
+import React from 'react';
+import Avatar from '@mui/material/Avatar';
+import IconButton from '@mui/material/IconButton';
+import Icon from '@mui/material/Icon';
+import { useUser } from '../../context/UserContext';
+import { useUi } from '../../context/UiContext';
 
-@inject('stores') @observer
-export default class RcProfile extends Component {
-  constructor(props) {
-    super(props);
-    this.user = this.props.stores.userStore;
-    this.style = {'margin':'10px'}
-    this.clickHandler = this.clickHandler.bind(this);
-  }
-  clickHandler() {
-    this.props.stores.uiStore.toggleSideContainer();
-  }
-  coomponentDidMount() {}
-  render() {
-    return (
-      <div className="rc-profile-container">
+export default function RcProfile() {
+  const { profile } = useUser();
+  const { toggleSideContainer } = useUi();
+
+  const handleToggle = () => {
+    toggleSideContainer();
+  };
+
+  return (
+    <div className="rc-profile-container">
        <Avatar
-          src={this.user.profile.avatarUrl}
-          size={40}
-          style={this.style}
+          src={profile.avatarUrl}
+          sx={{ width: 40, height: 40, margin: '10px' }}
         />
         <div>
-          <h4>{this.user.profile.userNick}</h4>
-          <p>
-            {this.user.profile.desc}
-            {/* <IconButton
-          onClick={this.clickHandler}
-          iconStyle={{color:'white'}}
-          iconClassName="material-icons"
-          tooltip="Ligature"
-          >edit</IconButton> */}
-          </p>
+          <h4>{profile.userNick}</h4>
+          <p>{profile.desc}</p>
         </div>
         
         <div className="flex-spacer"></div>
-        <IconButton
-          onClick={this.clickHandler}
-          iconStyle={{color:'white'}}
-          iconClassName="material-icons"
-          tooltip="Ligature"
-          >menu</IconButton>
-      </div>
-    )
-  }
+        <IconButton onClick={handleToggle} size="large">
+             <Icon style={{color:'white'}}>menu</Icon>
+        </IconButton>
+    </div>
+  );
 }

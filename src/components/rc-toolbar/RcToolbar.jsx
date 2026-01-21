@@ -1,77 +1,74 @@
 import './RcToolbar.scss';
-import React, { Component } from 'react';
-import { Toolbar, ToolbarGroup, ToolbarSeparator, ToolbarTitle } from 'material-ui/Toolbar';
-import DropDownMenu from 'material-ui/DropDownMenu';
-import MenuItem from 'material-ui/MenuItem';
-import FontIcon from 'material-ui/FontIcon';
-import {pinkA200, blue500, transparent} from 'material-ui/styles/colors';
-import IconMenu from 'material-ui/IconMenu';
-import RaisedButton from 'material-ui/RaisedButton';
-import IconButton from 'material-ui/IconButton';
-import NavigationExpandMoreIcon from 'material-ui/svg-icons/navigation/expand-more';
-import NavigationMenuIcon from 'material-ui/svg-icons/navigation/menu';
-import {inject, observer} from 'mobx-react';
+import React, { useState } from 'react';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { useUi } from '../../context/UiContext';
+import { useAuth } from '../../context/AuthContext';
 
-@inject('stores') @observer
-export default class RcToolbar extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { ddValue: 1};
+export default function RcToolbar() {
+  const { toggleSideContainer } = useUi();
+  const { signOut } = useAuth();
+  const [anchorEl, setAnchorEl] = useState(null);
 
-    this.dropDownHandler = this.dropDownHandler.bind(this);
-    this.clickHandler = this.clickHandler.bind(this);
-  }
-  dropDownHandler(event, index, value) {
-    switch(value) {
-      case 1: 
-        this.props.stores.uiStore.toggleSideContainer();
-      break;
-      case 2:
-      break;
-      case 3:
-      break;
-      case 4:
-      break;
-      case 5:
-      break;
-      case 6:
-      break;
-      case 7:
-      break;
-      case 8:
-      this.props.stores.authStore.signOut();
-      break;
-      default:
-      break;
-    }
-    this.setState({ddValue: value})
-  }
+  const handleMenu = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
 
-  clickHandler(evt) {
-    this.props.stores.uiStore.toggleSideContainer();
-  }
-  render() {
-    const iconStyles = { marginRight: 24 };
-    return (
-      <div className="rc-toolbar-container">
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleAction = (action) => {
+    handleClose();
+    if (action === 'contacts') toggleSideContainer();
+    if (action === 'signout') signOut();
+  };
+
+  return (
+    <div className="rc-toolbar-container">
+      <AppBar position="static" color="default" elevation={1}>
         <Toolbar>
-          <ToolbarGroup firstChild={true}>
-            <ToolbarTitle text="Rx Chat" />
-          </ToolbarGroup>  
-          <ToolbarGroup>
-            <DropDownMenu value={this.state.ddValue} onChange={this.dropDownHandler}>
-              <MenuItem value={1} primaryText="Open Contacts" />
-              <MenuItem value={2} primaryText="Open File" />
-              <MenuItem value={3} primaryText="Open Folder" />
-              <MenuItem value={4} primaryText="Save" />
-              <MenuItem value={5} primaryText="Save As..." />
-              <MenuItem value={6} primaryText="Preferences" />
-              <MenuItem value={7} primaryText="Close Window" />
-              <MenuItem value={8} primaryText="Sign Out" />
-            </DropDownMenu>
-          </ToolbarGroup>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            Rx Chat
+          </Typography>
+          <div>
+            <IconButton
+              size="large"
+              aria-label="display more actions"
+              edge="end"
+              color="inherit"
+              onClick={handleMenu}
+            >
+              <MoreVertIcon />
+            </IconButton>
+            <Menu
+              id="menu-appbar"
+              anchorEl={anchorEl}
+              anchorOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+              keepMounted
+              transformOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+              open={Boolean(anchorEl)}
+              onClose={handleClose}
+            >
+              <MenuItem onClick={() => handleAction('contacts')}>Open Contacts</MenuItem>
+              <MenuItem onClick={handleClose}>Open File</MenuItem>
+              <MenuItem onClick={handleClose}>Open Folder</MenuItem>
+              <MenuItem onClick={() => handleAction('signout')}>Sign Out</MenuItem>
+            </Menu>
+          </div>
         </Toolbar>
-      </div>
-    )
-  }
+      </AppBar>
+    </div>
+  );
 }
