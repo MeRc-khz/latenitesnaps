@@ -1,12 +1,24 @@
 @use '../../base.scss' as *;
 
 .rc-chat-container {
-  grid-area: main-content; // Restore grid placement
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: visible;
-  background-color: transparent;
+  grid-area: main-content;
+  height: 100%;
   width: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "toolbar"
+    "chat-content";
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+// Ensure children respect their areas
+.rc-toolbar-container {
+  grid-area: toolbar;
+}
+
+.rc-chat-content-container {
+  grid-area: chat-content;
 }

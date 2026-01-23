@@ -1,25 +1,27 @@
 @use '../../base.scss' as *;
 
 .rc-auth-container {
-    grid-area: 1 / 1 / 4 / 4;
+    grid-area: main-content;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
     background-color: $dark-tan;
     background-image: radial-gradient(circle at 50% 50%, $dark-tan-alt 0%, $dark-tan 100%);
-    padding: clamp(10px, 5vw, 40px);
+    padding: clamp(20px, 5vw, 40px);
+    overflow: hidden;
 
     .rc-form-container {
         display: flex;
         flex-direction: column;
         align-items: center;
         width: 100%;
-        max-width: clamp(300px, 80vw, 450px);
-        margin: auto;
-        padding: clamp(20px, 4vw, 50px) !important;
+        max-width: clamp(320px, 80vw, 480px);
+        padding: clamp(30px, 5vw, 60px) !important;
         @include glass-panel;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 
         .MuiCard-root {
             background: transparent !important;
@@ -30,9 +32,10 @@
 
         h5 {
             color: $neon-orange;
-            font-weight: 700;
-            margin-bottom: 8px;
-            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
         }
     }
 }

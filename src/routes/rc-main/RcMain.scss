@@ -2,30 +2,29 @@
 
 .rc-main-container {
   display: grid;
-  grid-template-columns: 80px 1fr 360px;
-  grid-template-rows: 1fr;
+  grid-template-columns: clamp(60px, 8vw, 100px) 1fr clamp(300px, 20vw, 400px);
+  grid-template-rows: 100vh;
+  grid-template-rows: 100dvh;
   grid-template-areas: "left-sidebar main-content right-sidebar";
-  height: 100vh;
   height: 100dvh;
   width: 100vw;
   background-color: $dark-tan;
   overflow: hidden;
-  transition: all 0.3s ease-in-out;
+  position: relative;
 }
 
 @media #{$ultra} {
   .rc-main-container {
     max-width: 2560px;
     margin: 0 auto;
-    border-left: 1px solid $glass-border;
-    border-right: 1px solid $glass-border;
-    grid-template-columns: 100px 1fr 450px;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
   }
 }
 
 @media #{$tablet} {
   .rc-main-container {
-    grid-template-columns: 80px 1fr;
+    grid-template-columns: clamp(60px, 10vw, 80px) 1fr;
     grid-template-areas: "left-sidebar main-content";
   }
 }
@@ -34,5 +33,6 @@
   .rc-main-container {
     grid-template-columns: 1fr;
     grid-template-areas: "main-content";
+    height: 100dvh;
   }
 }

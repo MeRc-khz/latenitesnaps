@@ -7,15 +7,24 @@
 
   .MuiAppBar-root {
     background: rgba(255, 255, 255, 0.03) !important;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: none;
     color: white;
+
+    .MuiToolbar-root {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 clamp(16px, 2vw, 32px);
+    }
   }
 
   .MuiTypography-root {
     color: $neon-orange;
-    font-weight: 700;
-    letter-spacing: 0.05rem;
+    font-weight: 800;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
   }
 }

@@ -1,7 +1,9 @@
 @use '../../base.scss' as *;
 
 .rc-chat-content-container {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
@@ -24,11 +26,19 @@
     }
   }
 
+  h1 {
+    padding: 20px 30px 10px;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
   .content-list {
-    overflow-x: hidden;
-    overflow-y: auto;
+    flex: 1;
     padding: clamp(10px, 2vw, 30px);
-    padding-bottom: 100px; // Space for the floating input
+    padding-bottom: 120px; // Extra space for floating input
 
     ul {
       display: flex;
@@ -38,52 +48,56 @@
 
       li {
         width: 100%;
-        transition: all 0.3s ease;
 
         .chat-bubble-container {
           display: flex;
           align-items: center;
-          padding: clamp(10px, 1.5vw, 24px);
+          padding: clamp(12px, 1.5vw, 24px);
           background: rgba(255, 255, 255, 0.03);
-          border-radius: 12px;
+          backdrop-filter: blur(5px);
+          border-radius: 16px;
           border: 1px solid rgba(255, 255, 255, 0.05);
+          transition: all 0.2s ease;
 
           &:hover {
             background: rgba(255, 255, 255, 0.06);
-            border-color: rgba($neon-orange, 0.3);
+            border-color: rgba($neon-orange, 0.2);
+            transform: translateY(-1px);
           }
 
           .left-avatar {
-            margin-right: clamp(10px, 1.5vw, 20px);
+            margin-right: clamp(12px, 1.5vw, 24px);
             border: 1.5px solid $neon-orange;
-            width: clamp(32px, 4vw, 64px);
-            height: clamp(32px, 4vw, 64px);
-          }
-
-          .flex-spacer {
-            flex: 1 1 auto;
+            width: clamp(32px, 4vw, 56px);
+            height: clamp(32px, 4vw, 56px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
           }
 
           .chat-msg {
-            flex: 1 1 auto;
+            flex: 1;
 
             h3 {
               font-weight: 400;
               font-size: 1rem;
+              line-height: 1.5;
               color: rgba(255, 255, 255, 0.9);
             }
           }
 
-          .user-info {
-            font-size: 0.8rem;
+          .user-name {
+            font-size: 0.85rem;
             font-weight: 600;
             color: $neon-orange;
             margin-bottom: 2px;
           }
 
-          .group-info {
-            font-size: 0.7rem;
-            opacity: 0.5;
+          .right-menu {
+            opacity: 0.3;
+            transition: opacity 0.2s ease;
+
+            &:hover {
+              opacity: 1;
+            }
           }
         }
       }
