@@ -52,7 +52,7 @@
           padding: 12px 14px;
 
           &::placeholder {
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.4);
             opacity: 1;
           }
         }
@@ -77,18 +77,16 @@
 
 @media #{$mobile} {
   .rc-chat-input-container {
-    position: fixed; // Always stay pinned to viewport
-    width: calc(100% - 24px);
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    position: fixed !important;
+    bottom: 100px !important; // DEBUG POSITION - intentionally high
+    border: 4px solid red !important; // DEBUG BORDER
+    width: 90vw !important;
+    left: 5vw !important;
+    transform: none !important;
+    z-index: 2147483647 !important; // Max z-index
 
-    .chat-input .MuiBox-root {
-      padding: 10px !important;
-      gap: 8px;
-    }
-
-    button {
-      padding: 0 16px !important;
-      min-width: 80px;
+    .chat-input {
+      background: rgba(255, 0, 0, 0.2) !important; // DEBUG BG
     }
   }
 }
