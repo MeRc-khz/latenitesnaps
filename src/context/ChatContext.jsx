@@ -1,4 +1,12 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { 
+    onValue, 
+    push, 
+    update, 
+    remove, 
+    child,
+    ref 
+} from 'firebase/database';
 import fb from '../service/firebase';
 import { useUser } from './UserContext';
 
@@ -12,17 +20,25 @@ export const ChatProvider = ({ children }) => {
     const [filter, setFilter] = useState('');
 
     useEffect(() => {
-        const onValue = fb.convo.on('value', snapshot => {
-            if (snapshot.val()) {
+        // fb.db is the Database instance.
+        // We can create a ref to 'convo'.
+        // Or if fb exported a root ref 'dbRef', we can use child(fb.dbRef, 'convo').
+        // Let's use ref(fb.db, 'convo') which is cleaner.
+        const convoRef = ref(fb.db, 'convo');
+
+        const unsubscribe = onValue(convoRef, snapshot => {
+            if (snapshot.exists()) {
                 const newMap = new Map();
                 const obj = snapshot.val();
                 for (let key in obj) {
                     newMap.set(key, obj[key]);
                 }
                 setChatMessages(newMap);
+            } else {
+                setChatMessages(new Map());
             }
         });
-        return () => fb.convo.off('value', onValue);
+        return () => unsubscribe();
     }, []);
 
     const filteredChatMessages = useMemo(() => {
@@ -33,17 +49,25 @@ export const ChatProvider = ({ children }) => {
     }, [chatMessages, filter]);
 
     const addChatMsg = (msgText) => {
-        const id = fb.convo.push().key;
+        const convoRef = ref(fb.db, 'convo');
+        // push() returns a ThenableReference which has .key
+        const newMsgRef = push(convoRef); 
         const msg = {
             msg: msgText,
             user: profile.userNick,
             group: 'winners'
         };
-        fb.convo.update({ [id]: msg });
+        // We can set directly on the new ref, or update parent.
+        // Original code: fb.convo.update({ [id]: msg }); 
+        // which implies adding it. 
+        // set(newMsgRef, msg) is better than update on parent for a new item.
+        // But to stick to original logic:
+        update(convoRef, { [newMsgRef.key]: msg });
     };
 
     const delChatMsg = (id) => {
-        fb.convo.child(id).remove();
+        const msgRef = child(ref(fb.db, 'convo'), id);
+        remove(msgRef);
     };
 
     return (

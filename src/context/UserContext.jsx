@@ -1,4 +1,14 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { 
+    ref, 
+    child, 
+    set, 
+    onValue, 
+    get, 
+    query, 
+    orderByChild, 
+    equalTo 
+} from 'firebase/database';
 import fb from '../service/firebase';
 import { useAuth } from './AuthContext';
 import { useMsg } from './MsgContext';
@@ -46,11 +56,12 @@ export const UserProvider = ({ children }) => {
         contacts: []
     };
     
-    const userProfileRef = fb.fbdb.child(`users/${user.uid}`);
-    userProfileRef.set(newProfile);
+    // ref(fb.db) gets root, child() traverses
+    const userProfileRef = child(ref(fb.db), `users/${user.uid}`);
+    set(userProfileRef, newProfile);
     
     // Subscribe to updates
-    userProfileRef.on('value', snap => {
+    onValue(userProfileRef, snap => {
       if(snap.exists()) setProfile(snap.val());
     });
   };
@@ -60,14 +71,14 @@ export const UserProvider = ({ children }) => {
   };
 
   const pullUserProfile = (user) => {
-    const userProfileRef = fb.fbdb.child(`users/${user.uid}`);
-    userProfileRef.once('value').then(snapshot => {
+    const userProfileRef = child(ref(fb.db), `users/${user.uid}`);
+    get(userProfileRef).then(snapshot => {
         if (!snapshot.exists()) {
             setUserProfile(user);
         } else {
             setProfile(snapshot.val());
              // Subscribe to updates if exists
-            userProfileRef.on('value', snap => {
+            onValue(userProfileRef, snap => {
                 if(snap.exists()) setProfile(snap.val());
             });
         }
@@ -76,10 +87,10 @@ export const UserProvider = ({ children }) => {
 
   const findCalleeByEmail = (email) => {
     return new Promise((resolve, reject) => {
-      fb.fbdb.child('users')
-        .orderByChild('userNick')
-        .equalTo(email)
-        .once('value', snapshot => { 
+      const usersRef = child(ref(fb.db), 'users');
+      const q = query(usersRef, orderByChild('userNick'), equalTo(email));
+      
+      get(q).then(snapshot => { 
            const val = snapshot.val();
            if(val) {
                assignCallee(val);
@@ -87,7 +98,7 @@ export const UserProvider = ({ children }) => {
            } else {
                resolve(null);
            }
-        });
+        }).catch(reject);
     });
   };
 

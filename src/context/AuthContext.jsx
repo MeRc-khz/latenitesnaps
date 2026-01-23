@@ -1,4 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { 
+    onAuthStateChanged, 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    signOut as firebaseSignOut 
+} from 'firebase/auth';
 import fb from '../service/firebase';
 
 const AuthContext = createContext();
@@ -11,7 +17,8 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = fb.auth.onAuthStateChanged(user => {
+    // fb.auth is the Auth instance from service/firebase.js
+    const unsubscribe = onAuthStateChanged(fb.auth, user => {
       setCurrentUser(user);
       setLoading(false);
       if (!user) {
@@ -41,7 +48,7 @@ export const AuthProvider = ({ children }) => {
 
   const createUser = async (email, password) => {
     try {
-      await fb.auth.createUserWithEmailAndPassword(email, password);
+      await createUserWithEmailAndPassword(fb.auth, email, password);
     } catch (err) {
       errorLookUp(err);
       throw err;
@@ -50,7 +57,7 @@ export const AuthProvider = ({ children }) => {
 
   const loginUser = async (email, password) => {
     try {
-      await fb.auth.signInWithEmailAndPassword(email, password);
+      await signInWithEmailAndPassword(fb.auth, email, password);
     } catch (err) {
       errorLookUp(err);
       throw err;
@@ -58,7 +65,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const signOut = () => {
-    fb.auth.signOut();
+    firebaseSignOut(fb.auth);
   };
 
   const value = {

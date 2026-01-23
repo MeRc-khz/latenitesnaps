@@ -1,4 +1,4 @@
-@import '../../base.scss';
+@use '../../base.scss' as *;
 div {
     .rc-splash-container {
         grid-area: 1 / 1 / 4 /4;
