@@ -9,8 +9,6 @@ export default function RcChatInput() {
   const [msg, setMsg] = useState('');
   const { addChatMsg } = useChat();
 
-  console.log("RcChatInput component rendered");
-
   const submitHandler = (event) => {
     event.preventDefault();
     if (!msg.trim()) return;
