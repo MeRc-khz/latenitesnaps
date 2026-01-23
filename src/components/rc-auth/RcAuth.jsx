@@ -45,7 +45,7 @@ export default function RcAuth() {
         <Card sx={{ maxWidth: 345 }}>
           <CardMedia
             sx={{ height: 140 }}
-            image="https://placeimg.com/213/190/any" // Placeholder, might need update
+            image="https://picsum.photos/200" // Placeholder, might need update
             title="Sign in"
           />
           <CardContent>

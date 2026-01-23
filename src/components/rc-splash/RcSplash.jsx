@@ -18,7 +18,7 @@ class RcSplash extends React.Component {
     render() {
         let content = this.state.loading ? (
             <div className="rc-center-image">
-                <img src='https://placeimg.com/640/480/any' />
+                <img src='https://picsum.photos/200' />
             </div>
         ) : (
             <div>

@@ -1,0 +1,36 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Habit @table {
+  user: User!
+  name: String!
+  frequency: String!
+  createdAt: Timestamp!
+  description: String
+  goal: String
+  reminderTime: String
+}
+
+type HabitEntry @table {
+  habit: Habit!
+  user: User!
+  date: Date!
+  isCompleted: Boolean!
+  notes: String
+}
+
+type HabitCategory @table {
+  name: String!
+  description: String
+}
+
+type SuggestedHabit @table {
+  category: HabitCategory
+  name: String!
+  frequency: String!
+  description: String
+}

@@ -1,58 +1,34 @@
 @use '../../base.scss' as *;
 
 .rc-main-container {
-    display: grid;
-    grid-template-columns: 100px 1fr 400px;
-    grid-template-rows: 1fr 1fr 1fr;
-    grid-template-areas:
-    "left-sidebar main-content right-sidebar"
-    "left-sidebar main-content right-sidebar"
+  display: grid;
+  grid-template-columns: 100px 1fr 400px;
+  grid-template-rows: 1fr;
+  grid-template-areas:
     "left-sidebar main-content right-sidebar";
-    height: 100%;
-    width: 100%;
-    z-index: 9999;
+  height: 100%;
+  width: 100%;
+  background-color: $dark-tan;
+  overflow: hidden;
 }
+
 @media #{$desktop} {
   .rc-main-container {
-    display: grid;
-    grid-template-columns:1fr 400px;
-    grid-template-rows: 1fr 1fr 1fr;
-    grid-template-areas:
-    "main-content right-sidebar"
-    "main-content right-sidebar"
-    "main-content right-sidebar";
-    height: 100%;
-    width: 100%;
-    z-index: 9999;
+    grid-template-columns: 80px 1fr 360px;
+    grid-template-areas: "left-sidebar main-content right-sidebar";
   }
 }
 
 @media #{$tablet} {
   .rc-main-container {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-    grid-template-areas:
-    "left-sidebar main-content"
-    "left-sidebar main-content"
-    "left-sidebar main-content";
-    height: 100%;
-    width: 100%;
-    z-index: 9999;
-  }    
+    grid-template-columns: 80px 1fr;
+    grid-template-areas: "left-sidebar main-content";
+  }
 }
 
 @media #{$mobile} {
   .rc-main-container {
-    display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-    grid-template-areas:
-    "main-content"
-    "main-content"
-    "main-content";
-    height: 100%;
-    width: 100%;
-    z-index: 9999;
-  }    
+    grid-template-areas: "main-content";
+  }
 }

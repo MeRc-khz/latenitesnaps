@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { 
-    onAuthStateChanged, 
-    createUserWithEmailAndPassword, 
-    signInWithEmailAndPassword, 
-    signOut as firebaseSignOut 
+import {
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut
 } from 'firebase/auth';
 import fb from '../service/firebase';
 
@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }) => {
       if (!user) {
         setErrorMessage('Sign In or Sign Up to get started');
       } else {
-         setErrorMessage('');
+        setErrorMessage('');
       }
     });
     return unsubscribe;
@@ -35,12 +35,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   const errorLookUp = (err) => {
+    console.error("Firebase Auth Error Object:", err);
+    console.error("Firebase Auth Error Code:", err.code);
     const actions = {
-      "auth/email-already-in-use": () => setErrMsg(err.message),
-      "auth/invalid-email": () => setErrMsg(err.message),
-      "auth/user-not-found": () => setErrMsg(err.message),
-      "auth/wrong-password": () => setErrMsg(err.message),
-      "default": () => setErrMsg(err.message)
+      "auth/email-already-in-use": () => setErrMsg("Email already in use."),
+      "auth/invalid-email": () => setErrMsg("Invalid email address."),
+      "auth/user-not-found": () => setErrMsg("User not found. Please Sign Up."),
+      "auth/wrong-password": () => setErrMsg("Incorrect password."),
+      "auth/operation-not-allowed": () => setErrMsg("Email/Password sign-in is not enabled in Firebase Console."),
+      "auth/invalid-credential": () => setErrMsg("Invalid login credentials (email or password may be wrong)."),
+      "default": () => setErrMsg(err.message || "An authentication error occurred.")
     };
     const action = actions[err.code] || actions["default"];
     action();

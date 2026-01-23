@@ -1,0 +1,62 @@
+mutation CreateNewHabit(
+  $name: String!
+  $frequency: String!
+  $description: String
+  $goal: String
+  $reminderTime: String
+) @auth(level: USER) {
+  habit_insert(
+    data: {
+      name: $name
+      frequency: $frequency
+      description: $description
+      goal: $goal
+      reminderTime: $reminderTime
+      userId_expr: "auth.uid"
+      createdAt_expr: "request.time"
+    }
+  )
+}
+
+query GetMyHabits @auth(level: USER) {
+  habits(where: { userId: { eq_expr: "auth.uid" } }) {
+    id
+    name
+    frequency
+    description
+    goal
+    reminderTime
+    createdAt
+  }
+}
+
+mutation UpdateHabitEntry(
+  $id: UUID!
+  $date: Date!
+  $isCompleted: Boolean!
+  $notes: String
+) @auth(level: USER) {
+  habitEntry_upsert(
+    data: {
+      id: $id
+      habitId_expr: "auth.uid"
+      userId_expr: "auth.uid"
+      date: $date
+      isCompleted: $isCompleted
+      notes: $notes
+    }
+  )
+}
+
+query ListSuggestedHabits @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  suggestedHabits {
+    id
+    name
+    description
+    frequency
+    category {
+      name
+      description
+    }
+  }
+}
