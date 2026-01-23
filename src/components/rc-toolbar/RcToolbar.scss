@@ -3,4 +3,19 @@
 .rc-toolbar-container {
   grid-area: toolbar;
   width: 100%;
+  z-index: 100;
+
+  .MuiAppBar-root {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+    color: white;
+  }
+
+  .MuiTypography-root {
+    color: $neon-orange;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+  }
 }

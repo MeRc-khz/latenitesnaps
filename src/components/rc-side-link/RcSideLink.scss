@@ -3,10 +3,11 @@
 .rc-side-link-container {
   grid-area: left-sidebar;
   height: calc(100% - 20px);
-  width: 80px;
+  width: clamp(60px, 8vw, 100px);
   margin: 10px;
   @include glass-panel;
   z-index: 10;
+  transition: all 0.3s ease-in-out;
 
   ul {
     display: flex;
@@ -15,7 +16,7 @@
     justify-content: space-between;
     align-items: center;
     list-style-type: none;
-    padding: 20px 0;
+    padding: clamp(10px, 2vh, 30px) 0;
 
     li {
       cursor: pointer;
@@ -51,12 +52,14 @@
   flex: 1 1 auto;
 }
 
-@media #{$mobile},
-#{$desktop},
-#{$tablet} {
-
-  // Ensuring consistent sidebar sizing if moved to absolute/hidden
+@media #{$mobile} {
   .rc-side-link-container {
-    width: 80px;
+    display: none;
+  }
+}
+
+@media #{$ultra} {
+  .rc-side-link-container {
+    width: 120px;
   }
 }

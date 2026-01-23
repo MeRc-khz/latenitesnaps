@@ -2,20 +2,23 @@
 
 .rc-main-container {
   display: grid;
-  grid-template-columns: 100px 1fr 400px;
+  grid-template-columns: 80px 1fr 360px;
   grid-template-rows: 1fr;
-  grid-template-areas:
-    "left-sidebar main-content right-sidebar";
-  height: 100%;
-  width: 100%;
+  grid-template-areas: "left-sidebar main-content right-sidebar";
+  height: 100vh;
+  width: 100vw;
   background-color: $dark-tan;
   overflow: hidden;
+  transition: all 0.3s ease-in-out;
 }
 
-@media #{$desktop} {
+@media #{$ultra} {
   .rc-main-container {
-    grid-template-columns: 80px 1fr 360px;
-    grid-template-areas: "left-sidebar main-content right-sidebar";
+    max-width: 2560px;
+    margin: 0 auto;
+    border-left: 1px solid $glass-border;
+    border-right: 1px solid $glass-border;
+    grid-template-columns: 100px 1fr 450px;
   }
 }
 
