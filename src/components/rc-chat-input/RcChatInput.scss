@@ -2,12 +2,12 @@
 
 .rc-chat-input-container {
   position: fixed;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 4vh, 40px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(20px, 5vh, 40px));
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  width: calc(100% - clamp(20px, 6vw, 60px));
+  width: calc(100% - clamp(24px, 6vw, 64px));
   max-width: 800px;
-  z-index: 200000;
+  z-index: 999999;
 
   form {
     width: 100%;
@@ -15,17 +15,17 @@
 
   .chat-input {
     @include glass-panel;
-    background: rgba(44, 36, 32, 0.98); // Almost fully opaque for mobile clarity
+    background: rgba(44, 36, 32, 0.95);
     backdrop-filter: blur(24px);
-    border: 1.5px solid rgba($neon-orange, 0.4);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    border: 1.5px solid rgba($neon-orange, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
     border-radius: 20px;
     overflow: hidden;
 
     .MuiBox-root {
       padding: clamp(10px, 1.25vw, 20px) !important;
       display: flex;
-      gap: clamp(8px, 1vw, 16px);
+      gap: 12px;
     }
 
     .MuiTextField-root {
@@ -45,11 +45,6 @@
 
         input {
           padding: 12px 14px;
-
-          &::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-            opacity: 1;
-          }
         }
       }
     }
@@ -61,11 +56,6 @@
       padding: 0 32px !important;
       border-radius: 12px !important;
       text-transform: none;
-
-      &:hover {
-        background: $neon-orange !important;
-        filter: brightness(1.2);
-      }
     }
   }
 }
@@ -73,24 +63,21 @@
 @media #{$mobile} {
   .rc-chat-input-container {
     position: fixed !important;
-    left: 12px !important; // Absolute pinning to sides
-    right: 12px !important;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
-    width: auto !important;
+    left: 5% !important;
+    right: 5% !important;
+    width: 90% !important;
+    bottom: 100px !important; // Pushed UP to be seen clearly
     transform: none !important;
-    z-index: 999999 !important;
+    z-index: 1000000 !important;
 
     .chat-input {
-      background: #2C2420 !important; // SOLID background for mobile visibility proof
-      border: 2px solid $neon-orange !important;
-
-      .MuiBox-root {
-        padding: 10px !important;
-      }
+      background: #2C2420 !important;
+      border: 4px solid yellow !important; // ULTRA VISIBLE BORDER
 
       button {
-        padding: 0 16px !important;
-        min-width: 75px;
+        min-width: 80px;
+        background: yellow !important;
+        color: black !important;
       }
     }
   }
