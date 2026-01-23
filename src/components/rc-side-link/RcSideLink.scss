@@ -1,9 +1,13 @@
 @use '../../base.scss' as *;
+
 .rc-side-link-container {
   grid-area: left-sidebar;
-  height: 100%;
-  width: 100px;
-  background-color: #26333b;
+  height: calc(100% - 20px);
+  width: 80px;
+  margin: 10px;
+  @include glass-panel;
+  z-index: 10;
+
   ul {
     display: flex;
     height: 100%;
@@ -11,34 +15,48 @@
     justify-content: space-between;
     align-items: center;
     list-style-type: none;
+    padding: 20px 0;
+
     li {
-      &:first-child {
-        color: green;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      button {
+        color: rgba(255, 255, 255, 0.7) !important;
+
+        &:hover {
+          color: $neon-orange !important;
+          transform: scale(1.1);
+        }
       }
+
+      &.active {
+        button {
+          color: $neon-orange !important;
+        }
+      }
+
+      &:first-child {
+        color: #4caf50; // green
+      }
+
       &:last-child {
-        color: red;
+        color: #f44336; // red
       }
     }
   }
 }
+
 .flex-spacer {
   flex: 1 1 auto;
 }
-@media #{$mobile} { 
+
+@media #{$mobile},
+#{$desktop},
+#{$tablet} {
+
+  // Ensuring consistent sidebar sizing if moved to absolute/hidden
   .rc-side-link-container {
-    position: absolute;
-    top:0;
-    left:0;
-    display:none;
-    z-index: 9999;
-  }  
-}
-@media #{$desktop} { 
-  .rc-side-link-container {
-    position: absolute;
-    top:0;
-    left:0;
-    display:none;
-    z-index: 9999;
-  }  
+    width: 80px;
+  }
 }

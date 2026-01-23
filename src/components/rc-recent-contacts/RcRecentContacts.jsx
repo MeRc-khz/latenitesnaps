@@ -54,19 +54,19 @@ export default function RcRecentContacts() {
                    </Typography>
                    <ListItem secondaryAction={<ChatBubbleIcon />}>
                       <ListItemAvatar>
-                        <Avatar src="https://placeimg.com/640/480/nature" />
+                        <Avatar src="https://picsum.photos/200" />
                       </ListItemAvatar>
                       <ListItemText primary="Brendan Lim" />
                    </ListItem>
                    <ListItem secondaryAction={<ChatBubbleIcon />}>
                       <ListItemAvatar>
-                        <Avatar src="https://placeimg.com/640/480/any" />
+                        <Avatar src="https://picsum.photos/200" />
                       </ListItemAvatar>
                       <ListItemText primary="Chris Collins" />
                    </ListItem>
                    <ListItem secondaryAction={<ChatBubbleIcon />}>
                       <ListItemAvatar>
-                        <Avatar src="https://placeimg.com/640/480/people" />
+                        <Avatar src="https://picsum.photos/200" />
                       </ListItemAvatar>
                       <ListItemText primary="Grace Ng" />
                    </ListItem>
@@ -78,7 +78,7 @@ export default function RcRecentContacts() {
                    </Typography>
                    <ListItem>
                       <ListItemAvatar>
-                        <Avatar src="https://placeimg.com/640/480/nature" />
+                        <Avatar src="https://picsum.photos/200" />
                       </ListItemAvatar>
                       <ListItemText primary="Chelsea Otakan" />
                    </ListItem>
@@ -96,7 +96,7 @@ export default function RcRecentContacts() {
                           </ListItemAvatar>
                           <ListItemText primary="Chelsea Otakan" />
                           <ListItemAvatar>
-                             <Avatar src="https://placeimg.com/640/480/any" />
+                             <Avatar src="https://picsum.photos/200" />
                           </ListItemAvatar>
                       </ListItem>
                   </List>

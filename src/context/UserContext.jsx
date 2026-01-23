@@ -1,13 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { 
-    ref, 
-    child, 
-    set, 
-    onValue, 
-    get, 
-    query, 
-    orderByChild, 
-    equalTo 
+import {
+  ref,
+  child,
+  set,
+  onValue,
+  get,
+  query,
+  orderByChild,
+  equalTo
 } from 'firebase/database';
 import fb from '../service/firebase';
 import { useAuth } from './AuthContext';
@@ -23,7 +23,7 @@ export const UserProvider = ({ children }) => {
   const [profile, setProfile] = useState({
     userNick: 'Anonymous',
     isOnline: true,
-    avatarUrl: 'https://placeimg.com/640/480/arch',
+    avatarUrl: 'https://picsum.photos/640/480',
     desc: 'Say Something Memorable',
     msg_token: '',
     contacts: []
@@ -33,12 +33,12 @@ export const UserProvider = ({ children }) => {
 
   useEffect(() => {
     if (currentUser) {
-       pullUserProfile(currentUser);
+      pullUserProfile(currentUser);
     } else {
-       setProfile({
+      setProfile({
         userNick: 'Anonymous',
         isOnline: true,
-        avatarUrl: 'https://placeimg.com/640/480/arch',
+        avatarUrl: 'https://picsum.photos/640/480',
         desc: 'Say Something Memorable',
         msg_token: msgToken || '',
         contacts: []
@@ -48,40 +48,48 @@ export const UserProvider = ({ children }) => {
 
   const setUserProfile = (user) => {
     let newProfile = {
-        userNick: user.email,
-        isOnline: true,
-        avatarUrl: 'https://placeimg.com/640/480/arch',
-        desc: 'Say Something Memorable',
-        msg_token: msgToken || '',
-        contacts: []
+      userNick: user.email,
+      isOnline: true,
+      avatarUrl: 'https://picsum.photos/640/480',
+      desc: 'Say Something Memorable',
+      msg_token: msgToken || '',
+      contacts: []
     };
-    
+
     // ref(fb.db) gets root, child() traverses
     const userProfileRef = child(ref(fb.db), `users/${user.uid}`);
     set(userProfileRef, newProfile);
-    
+
     // Subscribe to updates
     onValue(userProfileRef, snap => {
-      if(snap.exists()) setProfile(snap.val());
+      if (snap.exists()) {
+        const data = snap.val();
+        // Migrate legacy placeimg.com URLs
+        if (data.avatarUrl && data.avatarUrl.includes('placeimg.com')) {
+          data.avatarUrl = 'https://picsum.photos/640/480';
+          set(userProfileRef, data); // Persist the fix
+        }
+        setProfile(data);
+      }
     });
   };
 
   const updateUserProfile = (user) => {
-      setUserProfile(user);
+    setUserProfile(user);
   };
 
   const pullUserProfile = (user) => {
     const userProfileRef = child(ref(fb.db), `users/${user.uid}`);
     get(userProfileRef).then(snapshot => {
-        if (!snapshot.exists()) {
-            setUserProfile(user);
-        } else {
-            setProfile(snapshot.val());
-             // Subscribe to updates if exists
-            onValue(userProfileRef, snap => {
-                if(snap.exists()) setProfile(snap.val());
-            });
-        }
+      if (!snapshot.exists()) {
+        setUserProfile(user);
+      } else {
+        setProfile(snapshot.val());
+        // Subscribe to updates if exists
+        onValue(userProfileRef, snap => {
+          if (snap.exists()) setProfile(snap.val());
+        });
+      }
     });
   };
 
@@ -89,16 +97,16 @@ export const UserProvider = ({ children }) => {
     return new Promise((resolve, reject) => {
       const usersRef = child(ref(fb.db), 'users');
       const q = query(usersRef, orderByChild('userNick'), equalTo(email));
-      
-      get(q).then(snapshot => { 
-           const val = snapshot.val();
-           if(val) {
-               assignCallee(val);
-               resolve(val);
-           } else {
-               resolve(null);
-           }
-        }).catch(reject);
+
+      get(q).then(snapshot => {
+        const val = snapshot.val();
+        if (val) {
+          assignCallee(val);
+          resolve(val);
+        } else {
+          resolve(null);
+        }
+      }).catch(reject);
     });
   };
 
@@ -107,18 +115,18 @@ export const UserProvider = ({ children }) => {
   };
 
   const value = {
-      profile,
-      callee,
-      caller,
-      setCaller,
-      setCallee,
-      findCalleeByEmail,
-      updateUserProfile
+    profile,
+    callee,
+    caller,
+    setCaller,
+    setCallee,
+    findCalleeByEmail,
+    updateUserProfile
   };
 
   return (
-      <UserContext.Provider value={value}>
-          {children}
-      </UserContext.Provider>
+    <UserContext.Provider value={value}>
+      {children}
+    </UserContext.Provider>
   );
 };

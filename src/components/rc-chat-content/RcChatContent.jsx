@@ -5,8 +5,6 @@ import RightIconMenu from './right-icon-menu/RightIconMenu';
 import { useChat } from '../../context/ChatContext';
 
 export default function RcChatContent() {
-  const url = "https://placeimg.com/640/480";
-  const pix = ['tech', 'nature', 'people', 'architecture', 'animals'];
   const { chatMessages } = useChat();
 
   const messages = Array.from(chatMessages.entries()).reverse();
@@ -16,20 +14,26 @@ export default function RcChatContent() {
       <h1>Convo</h1>
       <div className="content-list">
         <ul>
-        {messages.map(([key, chat]) => {
-            const {msg, user, group} = chat;
-            
+          {messages.map(([key, chat]) => {
+            if (typeof chat !== 'object' || chat === null) return null;
+            const { msg, user, group } = chat;
+
+            const renderSafe = (val) => {
+              if (typeof val === 'object') return JSON.stringify(val);
+              return val;
+            };
+
             return (
               <li key={key}>
                 <div className="chat-bubble-container">
                   <span className="left-avatar">
-                    <Avatar src={`${url}/${pix[Math.floor(Math.random() * pix.length)]}`} />
+                    <Avatar src={`https://picsum.photos/seed/${key}/200`} />
                   </span>
                   <div>
-                    <div>{user}</div>
-                    <div>{group}</div>
+                    <div>{renderSafe(user)}</div>
+                    <div>{renderSafe(group)}</div>
                   </div>
-                  <div className="chat-msg"><h3>{msg}</h3></div>
+                  <div className="chat-msg"><h3>{renderSafe(msg)}</h3></div>
                   <div className='flex-spacer'></div>
                   <span className="right-menu">
                     <RightIconMenu chat={chat} />
