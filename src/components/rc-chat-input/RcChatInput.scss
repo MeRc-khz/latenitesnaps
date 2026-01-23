@@ -2,12 +2,15 @@
 
 .rc-chat-input-container {
   position: absolute;
+  bottom: 20px;
+  /* Simplified fallback */
   bottom: clamp(10px, 3vh, 30px);
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - clamp(20px, 5vw, 60px));
   max-width: 900px;
-  z-index: 100;
+  z-index: 10001;
+  /* Above RcContact mobile drawer */
 
   form {
     width: 100%;
