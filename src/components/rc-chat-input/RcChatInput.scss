@@ -3,12 +3,12 @@
 .rc-chat-input-container {
   position: absolute;
   bottom: clamp(10px, 3vh, 30px);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(10px, 3vh, 30px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(10px, 4vh, 40px));
   left: 50%;
   transform: translate3d(-50%, 0, 0);
   width: calc(100% - clamp(16px, 5vw, 60px));
   max-width: 900px;
-  z-index: 20000;
+  z-index: 99999;
 
   form {
     width: 100%;
@@ -16,10 +16,10 @@
 
   .chat-input {
     @include glass-panel;
-    background: rgba(44, 36, 32, 0.9);
+    background: rgba(44, 36, 32, 0.95); // High opacity for mobile clarity
     backdrop-filter: blur(24px);
-    border: 1px solid rgba($neon-orange, 0.25);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba($neon-orange, 0.3);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
     border-radius: 16px;
     overflow: hidden;
 
@@ -31,7 +31,7 @@
 
     .MuiTextField-root {
       .MuiOutlinedInput-root {
-        background: rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.08);
         border-radius: 10px;
         color: white;
 
@@ -40,19 +40,19 @@
         }
 
         &:hover {
-          background: rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.12);
         }
 
         &.Mui-focused {
-          background: rgba(255, 255, 255, 0.12);
-          box-shadow: inset 0 0 0 1.5px rgba($neon-orange, 0.4);
+          background: rgba(255, 255, 255, 0.15);
+          box-shadow: inset 0 0 0 1.5px rgba($neon-orange, 0.5);
         }
 
         input {
           padding: 12px 14px;
 
           &::placeholder {
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.5);
             opacity: 1;
           }
         }
@@ -66,17 +66,10 @@
       padding: 0 32px !important;
       border-radius: 10px !important;
       text-transform: none;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
       &:hover {
         background: $neon-orange !important;
         filter: brightness(1.1);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba($neon-orange, 0.3);
-      }
-
-      &:active {
-        transform: translateY(0);
       }
     }
   }
@@ -84,17 +77,17 @@
 
 @media #{$mobile} {
   .rc-chat-input-container {
-    width: calc(100% - 20px);
+    width: calc(100% - 24px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
 
-    // Inherits calc(env() + clamp()) for correct mobile viewport positioning
     .chat-input .MuiBox-root {
-      padding: 8px !important;
+      padding: 10px !important;
       gap: 8px;
     }
 
     button {
       padding: 0 16px !important;
-      min-width: 70px;
+      min-width: 80px;
     }
   }
 }
