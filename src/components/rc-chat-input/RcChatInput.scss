@@ -1,24 +1,98 @@
 @use '../../base.scss' as *;
 
 .rc-chat-input-container {
-  grid-area: chat-input;
-  width: 100%;
+  position: absolute;
+  bottom: clamp(10px, 3vh, 30px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - clamp(20px, 5vw, 60px));
+  max-width: 900px;
+  z-index: 100;
+
+  form {
+    width: 100%;
+  }
+
   .chat-input {
+    @include glass-panel;
+    background: rgba(44, 36, 32, 0.85); // Slightly more opaque dark tan
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba($neon-orange, 0.25);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    overflow: hidden;
+
+    .MuiBox-root {
+      padding: clamp(8px, 1.2vw, 16px) !important;
       display: flex;
-      justify-content: center;
-      align-items:stretch;
-      flex-direction: column;
-      width: 100%;
-      div {
-        flex: 1 1 auto;
+      gap: 12px;
+    }
+
+    .MuiTextField-root {
+      .MuiOutlinedInput-root {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        color: white;
+
         fieldset {
-          border-bottom: none;
-          border-right: none;
-          border-left: none;
+          border: none;
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+
+        &.Mui-focused {
+          background: rgba(255, 255, 255, 0.12);
+          box-shadow: inset 0 0 0 1.5px rgba($neon-orange, 0.4);
+        }
+
+        input {
+          padding: 12px 14px;
+
+          &::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            opacity: 1;
+          }
         }
       }
+    }
+
+    button {
+      background: $neon-orange !important;
+      color: white !important;
+      font-weight: 700 !important;
+      padding: 0 32px !important;
+      border-radius: 10px !important;
+      text-transform: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:hover {
+        background: lighten($neon-orange, 5%) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba($neon-orange, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
   }
 }
-.flex-spacer {
-  flex: 1 1 auto;
+
+@media #{$mobile} {
+  .rc-chat-input-container {
+    width: calc(100% - 20px);
+    bottom: 10px;
+
+    .chat-input .MuiBox-root {
+      padding: 8px !important;
+      gap: 8px;
+    }
+
+    button {
+      padding: 0 16px !important;
+      min-width: 70px;
+    }
+  }
 }
