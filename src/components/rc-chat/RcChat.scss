@@ -1,12 +1,11 @@
 @use '../../base.scss' as *;
 
 .rc-chat-container {
-  height: 100%;
-  grid-area: main-content;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 0px;
-  background-color: transparent;
   position: relative;
-  overflow: hidden;
+  overflow: visible; // Allow floating input to be seen even if it slightly offsets
+  background-color: transparent;
+  width: 100%;
 }
