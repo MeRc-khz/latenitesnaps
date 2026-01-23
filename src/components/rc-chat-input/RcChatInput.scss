@@ -1,13 +1,12 @@
 @use '../../base.scss' as *;
 
 .rc-chat-input-container {
-  position: fixed; // Always pinned to viewport for reliability
-  bottom: clamp(10px, 3vh, 30px);
+  position: fixed;
   bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(10px, 4vh, 40px));
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  width: calc(100% - clamp(16px, 5vw, 60px));
-  max-width: 900px;
+  width: calc(100% - clamp(20px, 6vw, 60px));
+  max-width: 800px;
   z-index: 99999;
 
   form {
@@ -19,8 +18,8 @@
     background: rgba(44, 36, 32, 0.95);
     backdrop-filter: blur(24px);
     border: 1px solid rgba($neon-orange, 0.3);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
-    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
     overflow: hidden;
 
     .MuiBox-root {
@@ -32,7 +31,7 @@
     .MuiTextField-root {
       .MuiOutlinedInput-root {
         background: rgba(255, 255, 255, 0.08);
-        border-radius: 10px;
+        border-radius: 12px;
         color: white;
 
         fieldset {
@@ -64,7 +63,7 @@
       color: white !important;
       font-weight: 700 !important;
       padding: 0 32px !important;
-      border-radius: 10px !important;
+      border-radius: 12px !important;
       text-transform: none;
 
       &:hover {
@@ -75,36 +74,36 @@
   }
 }
 
-// Mobile Desktop logic adjustments
 @media #{$mobile} {
   .rc-chat-input-container {
-    width: calc(100% - 24px);
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important;
+    width: auto !important; // Allow left/right to define width
+    transform: none !important;
 
     .chat-input .MuiBox-root {
-      padding: 10px !important;
+      padding: 8px !important;
       gap: 8px;
     }
 
     button {
       padding: 0 16px !important;
-      min-width: 80px;
+      min-width: 70px;
     }
   }
 }
 
-// Adjust desktop/ultra width when sidebars are present
+// Adjust desktop positioning to avoid sidebars
 @media #{$desktop} {
   .rc-chat-input-container {
-    // Offset left to account for the sidebar if needed, 
-    // but since it's centered in the main-content area usually, 
-    // and fixed positioning is relative to window, we calculate the offset.
-    left: calc(50% - 140px); // Subtract half of the sidebar/contacts difference to center in chat area
+    left: calc(50% + 40px); // Default offset for left sidebar
   }
 }
 
 @media #{$tablet} {
   .rc-chat-input-container {
-    left: calc(50% + 40px); // Offset based on side nav
+    left: calc(50% + 40px);
   }
 }
