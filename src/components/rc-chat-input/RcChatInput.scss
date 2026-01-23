@@ -16,7 +16,7 @@
 
   .chat-input {
     @include glass-panel;
-    background: rgba(44, 36, 32, 0.95); // High opacity for mobile clarity
+    background: rgba(44, 36, 32, 0.95);
     backdrop-filter: blur(24px);
     border: 1px solid rgba($neon-orange, 0.3);
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
@@ -77,8 +77,9 @@
 
 @media #{$mobile} {
   .rc-chat-input-container {
+    position: fixed; // Always stay pinned to viewport
     width: calc(100% - 24px);
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
 
     .chat-input .MuiBox-root {
       padding: 10px !important;
