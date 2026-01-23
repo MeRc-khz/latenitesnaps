@@ -10,9 +10,22 @@ $glass-border: rgba(255, 255, 255, 0.1);
 $glass-blur: blur(20px);
 $glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 
-$mobile: "(max-width: 767px)";
-$tablet: "(min-width: 768px) and (max-width: 1023px)";
+// Breakthroughs & Scaling
+$sm-mobile-max: 479px;
+$mobile-max: 767px;
+$tablet-max: 1023px;
+$desktop-max: 2559px;
+
+$sm-mobile: "(max-width: #{$sm-mobile-max})";
+$mobile: "(max-width: #{$mobile-max})";
+$tablet: "(min-width: 768px) and (max-width: #{$tablet-max})";
 $desktop: "(min-width: 1024px)";
+$ultra: "(min-width: 2560px)";
+
+// Fluid Typography Base
+html {
+    font-size: clamp(14px, 1vw + 10px, 24px);
+}
 
 * {
     font-family: 'Inter', 'Roboto', sans-serif;

@@ -9,13 +9,13 @@
   .content-list {
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 10px;
+    padding: clamp(10px, 2vw, 30px);
 
     ul {
       display: flex;
       flex-direction: column;
       list-style-type: none;
-      gap: 12px;
+      gap: clamp(8px, 1.5vh, 20px);
 
       li {
         width: 100%;
@@ -24,7 +24,7 @@
         .chat-bubble-container {
           display: flex;
           align-items: center;
-          padding: 12px;
+          padding: clamp(10px, 1.5vw, 24px);
           background: rgba(255, 255, 255, 0.03);
           border-radius: 12px;
           border: 1px solid rgba(255, 255, 255, 0.05);
@@ -35,8 +35,10 @@
           }
 
           .left-avatar {
-            margin-right: 12px;
+            margin-right: clamp(10px, 1.5vw, 20px);
             border: 1.5px solid $neon-orange;
+            width: clamp(32px, 4vw, 64px);
+            height: clamp(32px, 4vw, 64px);
           }
 
           .flex-spacer {
@@ -48,13 +50,13 @@
 
             h3 {
               font-weight: 400;
-              font-size: 1rem;
+              font-size: 1rem; // Scales with html { font-size }
               color: rgba(255, 255, 255, 0.9);
             }
           }
 
           .user-info {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: $neon-orange;
             margin-bottom: 2px;
