@@ -1,50 +1,73 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+==================
+Version Change: Template -> 1.0.0
+Ratified: 2026-01-23
+
+Modified Principles:
+- [NEW] Modern Standards Compliance (Replaces Template Principle 1)
+- [NEW] Robust Backend Integration (Replaces Template Principle 2)
+- [NEW] Component-Driven Architecture (Replaces Template Principle 3)
+- [NEW] Testing & Quality (Replaces Template Principle 4)
+
+Added Sections:
+- Technical Constraints
+- Development Workflow
+
+Templates Verified:
+- .specify/templates/plan-template.md: ✅ Compatible
+- .specify/templates/spec-template.md: ✅ Compatible
+- .specify/templates/tasks-template.md: ✅ Compatible
+
+Follow-up Items:
+- Verify specific "latest" versions for React (v19?) and Firebase (v11?) during implementation planning.
+- Confirm MongoDB requirements if "applicable" implies adding it now or later.
+-->
+
+# Latenitesnaps Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modern Standards Compliance
+All frameworks, libraries, and tools MUST be updated to their latest stable industry-standard versions. This includes, but is not limited to, React, Firebase SDKs, and build tools. Deprecated features, legacy lifecycle methods, and outdated patterns (e.g., class components where hooks are viable) MUST be refactored to modern equivalents to ensure long-term maintainability and performance.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Robust Backend Integration
+All backend services, specifically Firebase and any applicable databases (e.g., MongoDB), MUST be securely connected, fully integrated, and verified. Connection logic MUST be robust, featuring typed data flows and graceful error handling for network or service failures. "If applicable" integrations like MongoDB must be assessed and either implemented or explicitly documented as out-of-scope based on immediate technical needs.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Component-Driven Architecture
+The user interface MUST be built using reusable, self-contained, and composable components. Presentation logic MUST be separated from business logic and state management (using Context or Hooks) to ensure components remain testable and easier to refactor.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Testing & Quality
+Critical user paths and core logic MUST be covered by automated tests. A "Test-First" or "Test-During" mentality is strongly encouraged. Code quality standards (linting, formatting) MUST be enforced across the codebase to prevent regression and maintain a clean, readable project structure.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## Technical Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Technology Stack
+- **Frontend**: React (Latest Stable), utilizing Functional Components and Hooks.
+- **Styling**: SCSS / SASS with modular structure.
+- **Backend/Services**: Firebase (Auth, Firestore/Realtime DB), Node.js/Express (for serving/API proxy if needed).
+- **Database**: Firebase (Primary), MongoDB (Secondary/Optional - if applicable).
+- **Build System**: Webpack (or modern equivalent like Vite if migration is approved).
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Compatibility
+- The application MUST be responsive and function correctly across modern browsers (Chrome, Firefox, Safari, Edge).
+- Mobile-responsive design principles MUST be applied.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Version Control & Review
+- All changes MUST be committed to feature branches and merged via Pull Requests.
+- PRs SHOULD pass automated checks (linting, basic builds) before merge.
+- Commit messages SHOULD follow semantic conventions (e.g., `feat:`, `fix:`, `chore:`).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the primary source of truth for architectural and technical decision-making within the Latenitesnaps project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendments
+- Changes to these principles require a version bump and must be documented in the Sync Impact Report.
+- **MAJOR** version bumps (1.x -> 2.x) are required for changes that fundamentally alter the project's goals or stack.
+- **MINOR** version bumps (1.0 -> 1.1) are for adding new principles or significant clarifications.
+- **PATCH** version bumps (1.0.0 -> 1.0.1) are for typos or non-material wording changes.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-23 | **Last Amended**: 2026-01-23

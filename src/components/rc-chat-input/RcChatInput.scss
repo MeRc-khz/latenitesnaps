@@ -1,4 +1,4 @@
-@import '../../base.scss';
+@use '../../base.scss' as *;
 
 .rc-chat-input-container {
   grid-area: chat-input;

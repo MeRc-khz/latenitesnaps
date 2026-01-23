@@ -1,4 +1,4 @@
-@import '../../base.scss';
+@use '../../base.scss' as *;
 .rc-button-container {
     flex: 1 1 auto;
     text-align: center;

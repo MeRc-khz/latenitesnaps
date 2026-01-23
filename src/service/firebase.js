@@ -1,9 +1,9 @@
-import firebase from 'firebase/compat/app';
-import 'firebase/compat/auth';
-import 'firebase/compat/database';
-import 'firebase/compat/messaging';
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getDatabase, ref } from 'firebase/database';
+import { getMessaging, isSupported } from 'firebase/messaging';
 
-var config = {
+const config = {
   apiKey: "AIzaSyBgGQBuZPUWGLjosH9s-ZeX_6QL61PeEHE",
   authDomain: "rtcchat-b6efd.firebaseapp.com",
   databaseURL: "https://rtcchat-b6efd.firebaseio.com",
@@ -12,22 +12,20 @@ var config = {
   messagingSenderId: "451643725027"
 };
 
-if (!firebase.apps.length) {
-  firebase.initializeApp(config);
-}
+const app = initializeApp(config);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const dbRef = ref(db);
 
-var auth = firebase.auth();
-var fbdb = firebase.database().ref();
-var convo = fbdb.child('convo');
-// Messaging support check
 let messaging = null;
-try {
-    if (firebase.messaging.isSupported()) {
-      messaging = firebase.messaging();
-    }
-} catch (e) {
-    console.log('Firebase Messaging not supported in this environment');
-}
+isSupported().then(supported => {
+  if (supported) {
+      messaging = getMessaging(app);
+  }
+}).catch(err => {
+    console.log('Firebase Messaging not supported:', err);
+});
 
-var fb = { fire: firebase, auth, fbdb, convo, messaging }
+// Export instances to be used by modular functions
+const fb = { app, auth, db, dbRef, messaging };
 export default fb;

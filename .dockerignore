@@ -7,3 +7,10 @@ database.rules.json
 firebase.json
 storage.rules
 dist
+.git
+.gitignore
+*.log
+.env
+Dockerfile
+README.md
+

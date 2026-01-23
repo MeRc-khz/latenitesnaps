@@ -1,4 +1,4 @@
-@import '../../base.scss';
+@use '../../base.scss' as *;
 .rc-call-group-container {
   grid-area: call-group;
   display: flex;
