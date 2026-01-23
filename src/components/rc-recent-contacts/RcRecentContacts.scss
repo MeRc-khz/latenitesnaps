@@ -1,20 +1,55 @@
 @use '../../base.scss' as *;
 
-.recent-contacts-container{
+.recent-contacts-container {
   height: 100%;
   overflow: hidden;
-  .recent-container {
-    overflow-x: hidden;
-    overflow-y: auto;
-    .recent-scrollable-container {
-      height: 100%;
+  background-color: transparent;
+
+  .MuiTabs-root {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    .MuiTab-root {
+      color: rgba(255, 255, 255, 0.6);
+
+      &.Mui-selected {
+        color: $neon-orange;
+      }
+    }
+
+    .MuiTabs-indicator {
+      background-color: $neon-orange;
     }
   }
+
+  .recent-container,
   .contacts-container {
     overflow-x: hidden;
     overflow-y: auto;
+    padding: clamp(10px, 1vw, 20px);
+
+    .recent-scrollable-container,
     .contacts-scrollable-container {
       height: 100%;
+    }
+
+    .MuiTypography-overline {
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+    }
+
+    .MuiListItem-root {
+      border-radius: 8px;
+      margin-bottom: 4px;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .MuiListItemText-primary {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+      }
     }
   }
 }
