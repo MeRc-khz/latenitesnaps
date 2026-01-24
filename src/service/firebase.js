@@ -4,7 +4,7 @@ import { getDatabase, ref } from 'firebase/database';
 import { getMessaging, isSupported } from 'firebase/messaging';
 
 const config = {
-  apiKey: "AIzaSyBqslykHOR5KTDKC2UTiXX-Cj0EKYLUX-g",
+  apiKey: "",
   authDomain: "rtcchat-b6efd.firebaseapp.com",
   databaseURL: "https://rtcchat-b6efd.firebaseio.com",
   projectId: "rtcchat-b6efd",
